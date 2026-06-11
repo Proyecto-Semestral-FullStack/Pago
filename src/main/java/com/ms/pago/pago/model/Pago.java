@@ -41,6 +41,7 @@ public class Pago {
     private LocalDateTime procesadoEn;
 
     @Column(name = "creado_en", nullable = false)
+    @Builder.Default
     private LocalDateTime creadoEn = LocalDateTime.now();
 
     @OneToMany(mappedBy = "pago", cascade = CascadeType.ALL, orphanRemoval = true)
