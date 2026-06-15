@@ -27,9 +27,5 @@ public class IntentoPago {
     @Column(name = "detalle_error")
     private String detalleError;
 
-    @Column(name = "intentado_en", nullable = false)
-    @Builder.Default
-    private LocalDateTime intentadoEn = LocalDateTime.now();
-
     public enum ResultadoIntento { APROBADO, RECHAZADO, ERROR, TIMEOUT }
 }

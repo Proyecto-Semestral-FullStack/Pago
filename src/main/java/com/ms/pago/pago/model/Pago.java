@@ -37,13 +37,6 @@ public class Pago {
     @Column(name = "mensaje_respuesta")
     private String mensajeRespuesta;
 
-    @Column(name = "procesado_en")
-    private LocalDateTime procesadoEn;
-
-    @Column(name = "creado_en", nullable = false)
-    @Builder.Default
-    private LocalDateTime creadoEn = LocalDateTime.now();
-
     @OneToMany(mappedBy = "pago", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<IntentoPago> intentos = new ArrayList<>();
 
