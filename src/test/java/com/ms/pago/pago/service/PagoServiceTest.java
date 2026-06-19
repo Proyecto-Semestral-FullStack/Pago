@@ -463,15 +463,22 @@ class PagoServiceTest {
         PagoResponseDTO response = pagoService.procesarPago(requestDTO);
 
         // THEN: El código de transacción no es nulo
-        assertNotNull(response.getCodigoTransaccion());
+        assertNotNull(response.getCodigoTransaccion(),
+                "El código de transacción no debe ser nulo");
 
-        // THEN: El código tiene longitud válida (12 caracteres de UUID)
+        // THEN: El código tiene longitud válida (12 caracteres)
         assertEquals(12, response.getCodigoTransaccion().length(),
                 "El código debe tener 12 caracteres");
 
-        // THEN: El código contiene solo caracteres válidos
-        assertTrue(response.getCodigoTransaccion().matches("[A-F0-9]{12}"),
-                "El código debe contener solo hexadecimales mayúsculas");
+        // THEN: El código contiene solo caracteres válidos (hexadecimales, sin guiones)
+        // UUID genera: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+        // Al hacer substring(0, 12) y toUpperCase() genera: "ABC123DEF456" o similar
+        assertTrue(response.getCodigoTransaccion().matches("[0-9A-F]{12}"),
+                "El código debe contener solo hexadecimales mayúsculas (0-9, A-F)");
+
+        // THEN: El código no contiene guiones (los UUID normalmente los tienen)
+        assertFalse(response.getCodigoTransaccion().contains("-"),
+                "El código no debe contener guiones");
     }
 
     // ════════════════════════════════════════════════════════════════════════════
